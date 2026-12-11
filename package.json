@@ -1,0 +1,30 @@
+{
+  "name": "vaasi-prana",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx --test src/utils/vaasi.test.ts",
+    "lint": "tsc --noEmit",
+    "clean": "node -e \"const fs=require('fs');['.next','out','dist'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\""
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "next": "^16.5.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

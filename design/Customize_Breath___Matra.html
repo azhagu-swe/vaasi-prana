@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Breath &amp; Matra — Vaasi Prana</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a5fde41a2d859665===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-midnight': '#090D16',
+        'dark-slate': '#111827',
+        'muted-slate': '#1E293B',
+        'temple-gold': '#FBBF24',
+        'on-temple-gold': '#090D16',
+        'temple-gold-container': '#402D00',
+        'on-temple-gold-container': '#FFDF9F',
+        'celestial-cyan': '#38BDF8',
+        'on-celestial-cyan': '#090D16',
+        'celestial-cyan-container': '#00354A',
+        'on-celestial-cyan-container': '#C4E7FF',
+        'emerald-sage': '#34D399',
+        'on-emerald-sage': '#090D16',
+        'emerald-sage-container': '#003825',
+        'on-emerald-sage-container': '#68FCBF',
+        'surface': '#090D16',
+        'on-surface': '#EEF0FE',
+        'surface-container': '#111827',
+        'surface-container-high': '#181B25',
+        'on-surface-variant': '#A8ABB8',
+        'outline': '#434751',
+        'outline-variant': '#2C303A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Spline Sans Mono"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-timer': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'breath-pulse': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'breath-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'breath-pulse': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@600;700&amp;family=Noto+Sans+Tamil:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    body {
+      font-family: 'Lato', 'Noto Sans Tamil', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-deep-midnight text-on-surface font-body antialiased selection:bg-temple-gold selection:text-on-temple-gold">
+  <main class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-lg gap-gutter-lg">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Subtle sheet handle -->
+      <div class="flex justify-center" aria-hidden="true">
+        <span class="w-10 h-1 rounded-full bg-outline-variant"></span>
+      </div>
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-md text-on-surface">
+          <span data-design-text-token="headline-md">Customize Breath &amp; Matra</span>
+        </h1>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- 4-Column Numeric Stepper Grid -->
+      <section aria-label="Breath ratio and rounds">
+        <div class="grid grid-cols-4 gap-gutter-sm items-stretch">
+          <!-- Inhale (1) -->
+          <div class="h-full flex flex-col items-center justify-between gap-gutter-sm rounded-md bg-dark-slate border border-outline-variant p-gutter-sm text-center">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Inhale (1)</span>
+            <span id="val-inhale" data-design-text-token="title-md" class="font-display text-title-md text-temple-gold tabular-nums">4</span>
+            <div class="flex items-center justify-center gap-gutter-xs w-full">
+              <button type="button" data-step="-1" data-target="inhale" aria-label="Decrease inhale" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">-</button>
+              <button type="button" data-step="1" data-target="inhale" aria-label="Increase inhale" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">+</button>
+            </div>
+          </div>
+
+          <!-- Hold (4) -->
+          <div class="h-full flex flex-col items-center justify-between gap-gutter-sm rounded-md bg-dark-slate border border-outline-variant p-gutter-sm text-center">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Hold (4)</span>
+            <span id="val-hold" data-design-text-token="title-md" class="font-display text-title-md text-celestial-cyan tabular-nums">16</span>
+            <div class="flex items-center justify-center gap-gutter-xs w-full">
+              <button type="button" data-step="-4" data-target="hold" aria-label="Decrease hold" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">-</button>
+              <button type="button" data-step="4" data-target="hold" aria-label="Increase hold" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">+</button>
+            </div>
+          </div>
+
+          <!-- Exhale (2) -->
+          <div class="h-full flex flex-col items-center justify-between gap-gutter-sm rounded-md bg-dark-slate border border-outline-variant p-gutter-sm text-center">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Exhale (2)</span>
+            <span id="val-exhale" data-design-text-token="title-md" class="font-display text-title-md text-emerald-sage tabular-nums">8</span>
+            <div class="flex items-center justify-center gap-gutter-xs w-full">
+              <button type="button" data-step="-2" data-target="exhale" aria-label="Decrease exhale" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">-</button>
+              <button type="button" data-step="2" data-target="exhale" aria-label="Increase exhale" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">+</button>
+            </div>
+          </div>
+
+          <!-- Rounds -->
+          <div class="h-full flex flex-col items-center justify-between gap-gutter-sm rounded-md bg-dark-slate border border-outline-variant p-gutter-sm text-center">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Rounds</span>
+            <span id="val-rounds" data-design-text-token="title-md" class="font-display text-title-md text-on-surface tabular-nums">6</span>
+            <div class="flex items-center justify-center gap-gutter-xs w-full">
+              <button type="button" data-step="-1" data-target="rounds" aria-label="Decrease rounds" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">-</button>
+              <button type="button" data-step="1" data-target="rounds" aria-label="Increase rounds" class="stepper-btn w-7 h-7 inline-flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold transition-colors duration-state-change">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nostril Mode Cards -->
+      <section aria-label="Nostril breathing mode" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-body text-label-md text-on-surface-variant uppercase tracking-wider">
+          <span data-design-text-token="label-md">Nostril Mode</span>
+        </h2>
+        <div role="radiogroup" aria-label="Nostril Mode" class="flex flex-col gap-gutter-sm">
+          <!-- Option 1 (Selected) -->
+          <button type="button" role="radio" aria-checked="true" class="nostril-card w-full flex items-center justify-between gap-gutter-md rounded-md bg-dark-slate border border-temple-gold px-gutter-lg py-gutter-md text-left transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-md text-temple-gold shrink-0" aria-hidden="true">sync_alt</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Alternate Nostril (Nadi Shodhana)</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Left to Right &amp; Right to Left</span>
+              </div>
+            </div>
+            <span class="radio-dot w-4 h-4 rounded-full border-2 border-temple-gold bg-temple-gold shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <!-- Option 2 -->
+          <button type="button" role="radio" aria-checked="false" class="nostril-card w-full flex items-center justify-between gap-gutter-md rounded-md bg-dark-slate border border-outline-variant px-gutter-lg py-gutter-md text-left transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">self_improvement</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Thirumandhiram 568</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Left Inhale (Vaamam) to Right Exhale (Pingalai)</span>
+              </div>
+            </div>
+            <span class="radio-dot w-4 h-4 rounded-full border-2 border-outline shrink-0" aria-hidden="true"></span>
+          </button>
+
+          <!-- Option 3 -->
+          <button type="button" role="radio" aria-checked="false" class="nostril-card w-full flex items-center justify-between gap-gutter-md rounded-md bg-dark-slate border border-outline-variant px-gutter-lg py-gutter-md text-left transition-colors duration-state-change ease-state-change hover:border-outline">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">air</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Both Nostrils (Sama Vritti)</span>
+              </div>
+            </div>
+            <span class="radio-dot w-4 h-4 rounded-full border-2 border-outline shrink-0" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Pace & Safety Toggles -->
+      <section aria-label="Pace and safety controls" class="flex flex-col gap-gutter-md">
+        <!-- Matra Pace Segmented Control -->
+        <div class="flex items-center justify-between gap-gutter-md rounded-md bg-dark-slate border border-outline-variant px-gutter-lg py-gutter-md">
+          <span data-design-text-token="title-sm" class="font-body text-title-sm text-on-surface">Matra Pace</span>
+          <div role="group" aria-label="Matra Pace" class="inline-flex items-center gap-gutter-xs rounded-full bg-deep-midnight p-gutter-xs border border-outline-variant">
+            <button type="button" aria-pressed="false" class="pace-btn rounded-full px-gutter-md py-gutter-xs font-display text-label-mono text-on-surface-variant hover:text-on-surface tabular-nums">0.8s</button>
+            <button type="button" aria-pressed="true" class="pace-btn rounded-full px-gutter-md py-gutter-xs font-display text-label-mono bg-temple-gold text-on-temple-gold tabular-nums">1.0s</button>
+            <button type="button" aria-pressed="false" class="pace-btn rounded-full px-gutter-md py-gutter-xs font-display text-label-mono text-on-surface-variant hover:text-on-surface tabular-nums">1.2s</button>
+          </div>
+        </div>
+
+        <!-- Toggle Switches Card -->
+        <div class="flex flex-col divide-y divide-outline-variant rounded-md bg-dark-slate border border-outline-variant px-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md py-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Progressive Warm-Up Ladder</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Progressive Warm-Up Ladder" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-temple-gold transition-colors duration-state-change ease-state-change">
+              <span class="toggle-knob inline-block h-4 w-4 translate-x-6 rounded-full bg-on-temple-gold transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md py-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">5-Second Hold Ending Chime</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="5-Second Hold Ending Chime" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-temple-gold transition-colors duration-state-change ease-state-change">
+              <span class="toggle-knob inline-block h-4 w-4 translate-x-6 rounded-full bg-on-temple-gold transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md py-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Background Om Drone</span>
+            <button type="button" role="switch" aria-checked="false" aria-label="Background Om Drone" class="toggle-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-muted-slate transition-colors duration-state-change ease-state-change">
+              <span class="toggle-knob inline-block h-4 w-4 translate-x-1 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom CTA -->
+    <!-- COMPONENT: button-primary -->
+    <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-temple-gold text-on-temple-gold px-gutter-xl py-gutter-lg font-body text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 active:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2">
+      <span data-design-text-token="label-lg">Save Settings</span>
+    </button>
+
+  </main>
+
+  <script>
+    (function () {
+      const state = { inhale: 4, hold: 16, exhale: 8, rounds: 6 };
+
+      document.querySelectorAll('.stepper-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.dataset.target;
+          const step = Number(btn.dataset.step);
+          state[target] = Math.max(1, state[target] + step);
+          document.getElementById('val-' + target).textContent = String(state[target]);
+        });
+      });
+
+      const cards = document.querySelectorAll('.nostril-card');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.setAttribute('aria-checked', 'false');
+            c.classList.remove('border-temple-gold');
+            c.classList.add('border-outline-variant');
+            const dot = c.querySelector('.radio-dot');
+            dot.classList.remove('border-temple-gold', 'bg-temple-gold');
+            dot.classList.add('border-outline');
+          });
+          card.setAttribute('aria-checked', 'true');
+          card.classList.remove('border-outline-variant');
+          card.classList.add('border-temple-gold');
+          const dot = card.querySelector('.radio-dot');
+          dot.classList.remove('border-outline');
+          dot.classList.add('border-temple-gold', 'bg-temple-gold');
+        });
+      });
+
+      const paceBtns = document.querySelectorAll('.pace-btn');
+      paceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          paceBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-temple-gold', 'text-on-temple-gold');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('bg-temple-gold', 'text-on-temple-gold');
+        });
+      });
+
+      document.querySelectorAll('.toggle-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          const checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', String(!checked));
+          const knob = sw.querySelector('.toggle-knob');
+          if (checked) {
+            sw.classList.remove('bg-temple-gold');
+            sw.classList.add('bg-muted-slate');
+            knob.classList.remove('translate-x-6', 'bg-on-temple-gold');
+            knob.classList.add('translate-x-1', 'bg-on-surface-variant');
+          } else {
+            sw.classList.remove('bg-muted-slate');
+            sw.classList.add('bg-temple-gold');
+            knob.classList.remove('translate-x-1', 'bg-on-surface-variant');
+            knob.classList.add('translate-x-6', 'bg-on-temple-gold');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

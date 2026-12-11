@@ -1,0 +1,312 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="abyss"], [data-theme="abyss"] *));
+
+/* ============================================================================
+   Four-Theme Semantic Token System (Dark · Light · Abyss · Paper)
+   ============================================================================ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --vp-canvas: #090D16;
+  --vp-card: #111827;
+  --vp-elevated: #181B25;
+  --vp-muted: #1E293B;
+  --vp-gold: #FBBF24;
+  --vp-on-gold: #090D16;
+  --vp-gold-container: #402D00;
+  --vp-on-gold-container: #FFDF9F;
+  --vp-cyan: #38BDF8;
+  --vp-on-cyan: #090D16;
+  --vp-cyan-container: #00354A;
+  --vp-on-cyan-container: #C4E7FF;
+  --vp-sage: #34D399;
+  --vp-on-sage: #090D16;
+  --vp-sage-container: #003825;
+  --vp-on-sage-container: #68FCBF;
+  --vp-ink: #EEF0FE;
+  --vp-ink-variant: #A8ABB8;
+  --vp-outline: #434751;
+  --vp-outline-variant: #2C303A;
+  --vp-ambient-inhale: rgba(56, 189, 248, 0.09);
+  --vp-ambient-hold: rgba(251, 191, 36, 0.085);
+  --vp-ambient-exhale: rgba(52, 211, 153, 0.085);
+  --vp-ambient-prep: rgba(168, 171, 184, 0.07);
+  --vp-aura-inhale: 0 0 48px rgba(56, 189, 248, 0.26), 0 0 92px rgba(251, 191, 36, 0.06), inset 0 0 34px rgba(56, 189, 248, 0.16);
+  --vp-aura-hold: 0 0 54px rgba(251, 191, 36, 0.28), 0 0 96px rgba(56, 189, 248, 0.08), inset 0 0 36px rgba(251, 191, 36, 0.17);
+  --vp-aura-exhale: 0 0 46px rgba(52, 211, 153, 0.24), 0 0 88px rgba(56, 189, 248, 0.06), inset 0 0 32px rgba(52, 211, 153, 0.14);
+  --vp-aura-prep: 0 0 42px rgba(251, 191, 36, 0.18), inset 0 0 28px rgba(251, 191, 36, 0.10);
+  --vp-emblem-glow: 0 0 36px rgba(251, 191, 36, 0.26), 0 0 18px rgba(56, 189, 248, 0.14);
+  --vp-dot-glow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+[data-theme="abyss"] {
+  color-scheme: dark;
+  --vp-canvas: #000000;
+  --vp-card: #0A0D12;
+  --vp-elevated: #121620;
+  --vp-muted: #161C28;
+  --vp-gold: #EAB308;
+  --vp-on-gold: #05070B;
+  --vp-gold-container: #2B2002;
+  --vp-on-gold-container: #FDE68A;
+  --vp-cyan: #38BDF8;
+  --vp-on-cyan: #04070B;
+  --vp-cyan-container: #002333;
+  --vp-on-cyan-container: #BAE6FD;
+  --vp-sage: #10B981;
+  --vp-on-sage: #030A07;
+  --vp-sage-container: #02261A;
+  --vp-on-sage-container: #6EE7B7;
+  --vp-ink: #E5E9F5;
+  --vp-ink-variant: #8D94A5;
+  --vp-outline: #2C3342;
+  --vp-outline-variant: #1B202C;
+  --vp-ambient-inhale: rgba(56, 189, 248, 0.055);
+  --vp-ambient-hold: rgba(234, 179, 8, 0.055);
+  --vp-ambient-exhale: rgba(16, 185, 129, 0.055);
+  --vp-ambient-prep: rgba(141, 148, 165, 0.05);
+  --vp-aura-inhale: 0 0 42px rgba(56, 189, 248, 0.22), inset 0 0 28px rgba(56, 189, 248, 0.12);
+  --vp-aura-hold: 0 0 46px rgba(234, 179, 8, 0.24), inset 0 0 30px rgba(234, 179, 8, 0.14);
+  --vp-aura-exhale: 0 0 42px rgba(16, 185, 129, 0.22), inset 0 0 28px rgba(16, 185, 129, 0.12);
+  --vp-aura-prep: 0 0 36px rgba(234, 179, 8, 0.16), inset 0 0 22px rgba(234, 179, 8, 0.09);
+  --vp-emblem-glow: 0 0 28px rgba(234, 179, 8, 0.22);
+  --vp-dot-glow: 0 0 8px rgba(234, 179, 8, 0.4);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --vp-canvas: #F8FAFC;
+  --vp-card: #FFFFFF;
+  --vp-elevated: #F1F5F9;
+  --vp-muted: #E2E8F0;
+  --vp-gold: #B45309;
+  --vp-on-gold: #FFFFFF;
+  --vp-gold-container: #FEF3C7;
+  --vp-on-gold-container: #78350F;
+  --vp-cyan: #0284C7;
+  --vp-on-cyan: #FFFFFF;
+  --vp-cyan-container: #E0F2FE;
+  --vp-on-cyan-container: #075985;
+  --vp-sage: #047857;
+  --vp-on-sage: #FFFFFF;
+  --vp-sage-container: #D1FAE5;
+  --vp-on-sage-container: #065F46;
+  --vp-ink: #0F172A;
+  --vp-ink-variant: #475569;
+  --vp-outline: #94A3B8;
+  --vp-outline-variant: #CBD5E1;
+  --vp-ambient-inhale: rgba(2, 132, 199, 0.08);
+  --vp-ambient-hold: rgba(180, 83, 9, 0.075);
+  --vp-ambient-exhale: rgba(4, 120, 87, 0.075);
+  --vp-ambient-prep: rgba(71, 85, 105, 0.06);
+  --vp-aura-inhale: 0 12px 36px rgba(2, 132, 199, 0.16), inset 0 0 24px rgba(2, 132, 199, 0.08);
+  --vp-aura-hold: 0 12px 38px rgba(180, 83, 9, 0.18), inset 0 0 24px rgba(180, 83, 9, 0.08);
+  --vp-aura-exhale: 0 12px 36px rgba(4, 120, 87, 0.16), inset 0 0 24px rgba(4, 120, 87, 0.08);
+  --vp-aura-prep: 0 10px 30px rgba(180, 83, 9, 0.12), inset 0 0 20px rgba(180, 83, 9, 0.06);
+  --vp-emblem-glow: 0 10px 26px rgba(180, 83, 9, 0.18);
+  --vp-dot-glow: 0 0 6px rgba(180, 83, 9, 0.35);
+}
+
+[data-theme="paper"] {
+  color-scheme: light;
+  --vp-canvas: #F4EDE1;
+  --vp-card: #FBF7F0;
+  --vp-elevated: #ECE3D3;
+  --vp-muted: #E3D7C4;
+  --vp-gold: #9A5B13;
+  --vp-on-gold: #FDFBF7;
+  --vp-gold-container: #EFE0C2;
+  --vp-on-gold-container: #5C3408;
+  --vp-cyan: #1B647A;
+  --vp-on-cyan: #FDFBF7;
+  --vp-cyan-container: #DCECEB;
+  --vp-on-cyan-container: #134656;
+  --vp-sage: #236B4E;
+  --vp-on-sage: #FDFBF7;
+  --vp-sage-container: #D9ECE2;
+  --vp-on-sage-container: #164834;
+  --vp-ink: #231C14;
+  --vp-ink-variant: #615445;
+  --vp-outline: #A69682;
+  --vp-outline-variant: #D5C8B5;
+  --vp-ambient-inhale: rgba(27, 100, 122, 0.08);
+  --vp-ambient-hold: rgba(154, 91, 19, 0.085);
+  --vp-ambient-exhale: rgba(35, 107, 78, 0.08);
+  --vp-ambient-prep: rgba(97, 84, 69, 0.065);
+  --vp-aura-inhale: 0 12px 34px rgba(27, 100, 122, 0.16), inset 0 0 22px rgba(27, 100, 122, 0.08);
+  --vp-aura-hold: 0 12px 36px rgba(154, 91, 19, 0.18), inset 0 0 24px rgba(154, 91, 19, 0.09);
+  --vp-aura-exhale: 0 12px 34px rgba(35, 107, 78, 0.16), inset 0 0 22px rgba(35, 107, 78, 0.08);
+  --vp-aura-prep: 0 10px 28px rgba(154, 91, 19, 0.13), inset 0 0 18px rgba(154, 91, 19, 0.07);
+  --vp-emblem-glow: 0 10px 26px rgba(154, 91, 19, 0.18);
+  --vp-dot-glow: 0 0 6px rgba(154, 91, 19, 0.32);
+}
+
+@theme inline {
+  --color-deep-midnight: var(--vp-canvas);
+  --color-dark-slate: var(--vp-card);
+  --color-muted-slate: var(--vp-muted);
+  --color-temple-gold: var(--vp-gold);
+  --color-on-temple-gold: var(--vp-on-gold);
+  --color-temple-gold-container: var(--vp-gold-container);
+  --color-on-temple-gold-container: var(--vp-on-gold-container);
+  --color-celestial-cyan: var(--vp-cyan);
+  --color-on-celestial-cyan: var(--vp-on-cyan);
+  --color-celestial-cyan-container: var(--vp-cyan-container);
+  --color-on-celestial-cyan-container: var(--vp-on-cyan-container);
+  --color-emerald-sage: var(--vp-sage);
+  --color-on-emerald-sage: var(--vp-on-sage);
+  --color-emerald-sage-container: var(--vp-sage-container);
+  --color-on-emerald-sage-container: var(--vp-on-sage-container);
+  --color-surface: var(--vp-canvas);
+  --color-on-surface: var(--vp-ink);
+  --color-surface-container: var(--vp-card);
+  --color-surface-container-high: var(--vp-elevated);
+  --color-on-surface-variant: var(--vp-ink-variant);
+  --color-outline: var(--vp-outline);
+  --color-outline-variant: var(--vp-outline-variant);
+
+  --font-display: "Spline Sans Mono", monospace;
+  --font-headline: "Crimson Pro", "Noto Sans Tamil", serif;
+  --font-title: "Lato", "Noto Sans Tamil", sans-serif;
+  --font-body: "Lato", "Noto Sans Tamil", sans-serif;
+  --font-label: "Lato", "Noto Sans Tamil", sans-serif;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+@layer base {
+  body {
+    font-family: "Lato", "Noto Sans Tamil", sans-serif;
+    background-color: var(--vp-canvas);
+    color: var(--vp-ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+.font-headline-tamil {
+  font-family: "Crimson Pro", "Noto Sans Tamil", serif;
+}
+
+/* Phase-reactive ambient atmospheric glow */
+.ambient-inhale {
+  background-image: radial-gradient(circle at 50% 45%, var(--vp-ambient-inhale) 0%, transparent 64%);
+}
+
+.ambient-hold {
+  background-image: radial-gradient(circle at 50% 45%, var(--vp-ambient-hold) 0%, transparent 64%);
+}
+
+.ambient-exhale {
+  background-image: radial-gradient(circle at 50% 45%, var(--vp-ambient-exhale) 0%, transparent 64%);
+}
+
+.ambient-prep {
+  background-image: radial-gradient(circle at 50% 45%, var(--vp-ambient-prep) 0%, transparent 64%);
+}
+
+.aura-core-inhale {
+  box-shadow: var(--vp-aura-inhale);
+}
+
+.aura-core-hold {
+  box-shadow: var(--vp-aura-hold);
+}
+
+.aura-core-exhale {
+  box-shadow: var(--vp-aura-exhale);
+}
+
+.aura-core-prep {
+  box-shadow: var(--vp-aura-prep);
+}
+
+.aura-ripple-1 {
+  box-shadow: 0 0 24px color-mix(in oklab, var(--vp-cyan) 12%, transparent);
+}
+
+.emblem-glow {
+  box-shadow: var(--vp-emblem-glow);
+}
+
+.dot-gold-glow {
+  box-shadow: var(--vp-dot-glow);
+}
+
+@keyframes breathPulse {
+  0%, 100% {
+    transform: scale(0.975);
+    opacity: 0.68;
+  }
+  50% {
+    transform: scale(1.025);
+    opacity: 0.96;
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-breath {
+  animation: breathPulse 4200ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-backdrop-in {
+  animation: modalBackdropIn 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheet-in {
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-in {
+  animation: toastIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.breathing-stage {
+  contain: layout style;
+}
+
+.breathing-ring-gpu {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breath,
+  .animate-backdrop-in,
+  .animate-sheet-in,
+  .animate-toast-in {
+    animation: none;
+  }
+}

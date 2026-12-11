@@ -1,0 +1,8 @@
+{
+  "name": "Vaasi Prana — Siddha Breathing Timer",
+  "description": "Guided Siddha pranayama breathing timer with 1:4:2 ratio presets, Tamil and English voice cues, Matra pace customization, and 48-day Mandalam cycle tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

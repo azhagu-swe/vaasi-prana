@@ -1,0 +1,16 @@
+{
+  "name": "Vaasi Prana — Siddha Breathing Timer",
+  "short_name": "Vaasi Prana",
+  "description": "Guided Siddha pranayama breathing timer with 1:4:2 ratio presets, Tamil and English voice cues, Matra pace customization, and 48-day Mandalam cycle tracking.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
