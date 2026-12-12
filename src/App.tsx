@@ -263,6 +263,10 @@ export default function App() {
     onNotice: showToast,
   });
 
+  const { pause: pauseTimer, reset: resetTimer, isRunning: isTimerRunning } = timer;
+  const isTimerRunningRef = useRef(isTimerRunning);
+  isTimerRunningRef.current = isTimerRunning;
+
   // Reset Zen peek whenever timer pauses or stops
   useEffect(() => {
     if (!timer.isRunning) {
@@ -307,12 +311,12 @@ export default function App() {
 
   const handleOpenCustomize = useCallback(() => {
     setOpenDropdown(null);
-    if (timer.isRunning) {
-      timer.pause('Practice paused while editing settings');
+    if (isTimerRunningRef.current) {
+      pauseTimer('Practice paused while editing settings');
     }
     setHasOpenedCustomize(true);
     setIsCustomizeOpen(true);
-  }, [timer]);
+  }, [pauseTimer]);
 
   const handleCloseCustomize = useCallback(() => {
     setIsCustomizeOpen(false);
@@ -327,27 +331,30 @@ export default function App() {
     [showToast],
   );
 
-  const handleSelectRatioPreset = (ratio: PracticePreferences['ratio']) => {
-    const updated: PracticePreferences = { ...preferences, ratio };
-    setPreferences(updated);
-    if (!timer.isRunning) {
-      timer.reset(updated);
-    }
-  };
+  const handleSelectRatioPreset = useCallback(
+    (ratio: PracticePreferences['ratio']) => {
+      const updated: PracticePreferences = { ...preferencesRef.current, ratio };
+      setPreferences(updated);
+      if (!isTimerRunningRef.current) {
+        resetTimer(updated);
+      }
+    },
+    [resetTimer],
+  );
 
-  const handleSelectVoiceLanguage = (voiceLanguage: VoiceLanguage) => {
+  const handleSelectVoiceLanguage = useCallback((voiceLanguage: VoiceLanguage) => {
     setPreferences((prev) => ({ ...prev, voiceLanguage }));
     setOpenDropdown(null);
-  };
+  }, []);
 
-  const handleSelectNostrilMode = (nostrilMode: NostrilMode) => {
+  const handleSelectNostrilMode = useCallback((nostrilMode: NostrilMode) => {
     setPreferences((prev) => ({ ...prev, nostrilMode }));
     setOpenDropdown(null);
-  };
+  }, []);
 
-  const toggleSensory = (key: keyof SensorySettings) => {
+  const toggleSensory = useCallback((key: keyof SensorySettings) => {
     audioEngine.unlock();
-    const nextValue = !preferences.sensory[key];
+    const nextValue = !preferencesRef.current.sensory[key];
     setPreferences((prev) => ({
       ...prev,
       sensory: {
@@ -356,17 +363,17 @@ export default function App() {
       },
     }));
 
-    if (nextValue && !timer.isRunning) {
+    if (nextValue && !isTimerRunningRef.current) {
       if (key === 'chime') audioEngine.playChime('phase');
       if (key === 'tick') audioEngine.playWoodblock('inhale');
       if (key === 'vibrate') audioEngine.triggerHaptic(22);
     }
-  };
+  }, []);
 
   const handleSaveCustomizedSettings = useCallback(
     (updated: PracticePreferences) => {
       setPreferences(updated);
-      timer.reset(updated);
+      resetTimer(updated);
       const soundLabel =
         updated.soundscape !== 'none'
           ? ` · ${SOUNDSCAPE_BY_ID[updated.soundscape]?.label ?? ''}`
@@ -375,7 +382,7 @@ export default function App() {
         `Saved · ${formatRatioLabel(updated.ratio)} · ${updated.matraPace.toFixed(1)}s${soundLabel}`,
       );
     },
-    [showToast, timer],
+    [showToast, resetTimer],
   );
 
   const handleSelectComfort = useCallback((comfort: ComfortLevel) => {
@@ -432,17 +439,17 @@ export default function App() {
           };
     const updated = { ...prefs, ratio: nextRatio };
     setPreferences(updated);
-    timer.reset(updated);
+    resetTimer(updated);
     setCompletedSummary(null);
     setScreen('timer');
     showToast(`Stepped down to ${formatRatioLabel(nextRatio)}`);
-  }, [showToast, timer]);
+  }, [showToast, resetTimer]);
 
   const handleDoneComplete = useCallback(() => {
     setCompletedSummary(null);
-    timer.reset();
+    resetTimer();
     setScreen('timer');
-  }, [timer]);
+  }, [resetTimer]);
 
   if (screen === 'complete') {
     return (
@@ -495,7 +502,7 @@ export default function App() {
               onFocus={() => void loadCustomizeModal()}
               onClick={handleOpenCustomize}
               aria-label="Customize Breath and Matra settings"
-              className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center gap-1.5 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant px-2.5 sm:px-3 py-1.5 font-body text-[12px] font-semibold transition-all duration-150 hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap"
+              className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center gap-1.5 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant px-2.5 sm:px-3 py-1.5 font-body text-[12px] font-semibold transition duration-150 hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
               <span className="hidden sm:inline">Customize</span>
@@ -513,7 +520,7 @@ export default function App() {
                 setScreen('complete');
               }}
               aria-label={`${completedDaysCount} of 48 days completed. Open 48-Day Mandalam and history`}
-              className="min-h-[38px] inline-flex items-center gap-1 shrink-0 rounded-full bg-temple-gold-container text-on-temple-gold-container border border-temple-gold/40 px-2.5 sm:px-3 py-1.5 font-display text-[11px] sm:text-[12px] leading-[16px] font-semibold tabular-nums transition-all duration-150 hover:border-temple-gold active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap"
+              className="min-h-[38px] inline-flex items-center gap-1 shrink-0 rounded-full bg-temple-gold-container text-on-temple-gold-container border border-temple-gold/40 px-2.5 sm:px-3 py-1.5 font-display text-[11px] sm:text-[12px] leading-[16px] font-semibold tabular-nums transition duration-150 hover:border-temple-gold active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap"
             >
               <Flame className="w-3.5 h-3.5 text-temple-gold fill-temple-gold/80 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <span>{completedDaysCount}/48d</span>
@@ -531,7 +538,8 @@ export default function App() {
           >
             <BreathingVisualizer
               phase={timer.phase}
-              secondsLeft={timer.secondsLeft}
+              getSecondsLeft={timer.getSecondsLeft}
+              subscribeSeconds={timer.subscribeSeconds}
               getProgress={timer.getProgress}
               subscribeProgress={timer.subscribeProgress}
               isRunning={timer.isRunning}
@@ -565,7 +573,7 @@ export default function App() {
                     aria-expanded={openDropdown === 'voice'}
                     aria-haspopup="listbox"
                     aria-label={`Voice language: ${activeVoiceOption.chipLabel}`}
-                    className="w-full min-h-[42px] flex items-center justify-between gap-1.5 rounded-full bg-dark-slate text-on-surface border border-outline-variant px-3.5 py-2 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 hover:bg-surface-container-high active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="w-full min-h-[42px] flex items-center justify-between gap-1.5 rounded-full bg-dark-slate text-on-surface border border-outline-variant px-3.5 py-2 font-body text-[12px] leading-[16px] font-semibold transition duration-150 hover:bg-surface-container-high active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <span className="truncate">{activeVoiceOption.chipLabel}</span>
                     <ChevronDown
@@ -617,7 +625,7 @@ export default function App() {
                     aria-expanded={openDropdown === 'nostril'}
                     aria-haspopup="listbox"
                     aria-label={`Breathing mode: ${activeNostrilOption.chipLabel}`}
-                    className="w-full min-h-[42px] flex items-center justify-between gap-1.5 rounded-full bg-dark-slate text-on-surface border border-outline-variant px-3.5 py-2 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 hover:bg-surface-container-high active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="w-full min-h-[42px] flex items-center justify-between gap-1.5 rounded-full bg-dark-slate text-on-surface border border-outline-variant px-3.5 py-2 font-body text-[12px] leading-[16px] font-semibold transition duration-150 hover:bg-surface-container-high active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <span className="truncate">{activeNostrilOption.chipLabel}</span>
                     <ChevronDown
@@ -683,7 +691,7 @@ export default function App() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => handleSelectRatioPreset(preset.ratio)}
-                      className={`min-h-[40px] inline-flex items-center justify-center rounded-full px-1 py-1.5 font-display text-[11px] sm:text-[12px] leading-[16px] font-semibold tracking-tight tabular-nums transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
+                      className={`min-h-[40px] inline-flex items-center justify-center rounded-full px-1 py-1.5 font-display text-[11px] sm:text-[12px] leading-[16px] font-semibold tracking-tight tabular-nums transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
                         selected
                           ? 'bg-temple-gold text-on-temple-gold'
                           : 'bg-dark-slate text-on-surface-variant border border-outline-variant hover:text-on-surface'
@@ -776,7 +784,7 @@ export default function App() {
                     type="button"
                     aria-pressed={preferences.sensory.voice}
                     onClick={() => toggleSensory('voice')}
-                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
+                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
                       preferences.sensory.voice
                         ? 'text-emerald-sage border-emerald-sage/50 bg-emerald-sage-container/60'
                         : 'bg-dark-slate text-on-surface-variant border-outline-variant hover:text-on-surface'
@@ -790,7 +798,7 @@ export default function App() {
                     type="button"
                     aria-pressed={preferences.sensory.chime}
                     onClick={() => toggleSensory('chime')}
-                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
+                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
                       preferences.sensory.chime
                         ? 'text-emerald-sage border-emerald-sage/50 bg-emerald-sage-container/60'
                         : 'bg-dark-slate text-on-surface-variant border-outline-variant hover:text-on-surface'
@@ -804,7 +812,7 @@ export default function App() {
                     type="button"
                     aria-pressed={preferences.sensory.tick}
                     onClick={() => toggleSensory('tick')}
-                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
+                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
                       preferences.sensory.tick
                         ? 'text-emerald-sage border-emerald-sage/50 bg-emerald-sage-container/60'
                         : 'bg-dark-slate text-on-surface-variant border-outline-variant hover:text-on-surface'
@@ -818,7 +826,7 @@ export default function App() {
                     type="button"
                     aria-pressed={preferences.sensory.vibrate}
                     onClick={() => toggleSensory('vibrate')}
-                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
+                    className={`min-h-[42px] flex items-center justify-center gap-1.5 rounded-full border px-2 py-2 font-body text-[12px] leading-[16px] font-semibold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
                       preferences.sensory.vibrate
                         ? 'text-emerald-sage border-emerald-sage/50 bg-emerald-sage-container/60'
                         : 'bg-dark-slate text-on-surface-variant border-outline-variant hover:text-on-surface'
@@ -835,7 +843,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={timer.startOrToggle}
-                  className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold uppercase tracking-wider transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
+                  className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold uppercase tracking-wider transition duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
                 >
                   {timer.isRunning ? (
                     <Pause className="w-4 h-4 fill-current" strokeWidth={2} aria-hidden="true" />

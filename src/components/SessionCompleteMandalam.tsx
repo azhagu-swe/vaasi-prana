@@ -165,7 +165,7 @@ export const SessionCompleteMandalam = memo(function SessionCompleteMandalam({
                       type="button"
                       aria-pressed={selected}
                       onClick={() => onSelectComfort(option.id)}
-                      className={`min-h-[44px] inline-flex items-center justify-center rounded-full px-2 py-2.5 font-body text-[12px] leading-[16px] font-semibold transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
+                      className={`min-h-[44px] inline-flex items-center justify-center rounded-full px-2 py-2.5 font-body text-[12px] leading-[16px] font-semibold transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap ${
                         selected
                           ? 'bg-temple-gold text-on-temple-gold'
                           : 'bg-dark-slate text-on-surface-variant border border-outline-variant hover:text-on-surface'
@@ -199,7 +199,7 @@ export const SessionCompleteMandalam = memo(function SessionCompleteMandalam({
           <button
             type="button"
             onClick={onDone}
-            className="hidden lg:inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold tracking-[0.5px] transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
+            className="hidden lg:inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold tracking-[0.5px] transition duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
           >
             {completedCount === 0 && !summary ? 'Start Day 1 Practice' : 'Done'}
           </button>
@@ -241,7 +241,7 @@ export const SessionCompleteMandalam = memo(function SessionCompleteMandalam({
                     className="min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] inline-flex items-center justify-center rounded-full transition-transform duration-150 active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <span
-                      className={`w-6 h-6 rounded-full transition-all duration-150 ${
+                      className={`w-6 h-6 rounded-full transition duration-150 ${
                         record.completed
                           ? 'dot-gold-glow bg-temple-gold'
                           : isMilestone
@@ -304,7 +304,7 @@ export const SessionCompleteMandalam = memo(function SessionCompleteMandalam({
                             setSelectedDay(null);
                             setConfirmingReset(false);
                           }}
-                          className="px-3 py-1 text-[12px] font-body font-semibold bg-temple-gold text-on-temple-gold rounded-full hover:opacity-90 active:scale-95 transition-all"
+                          className="px-3 py-1 text-[12px] font-body font-semibold bg-temple-gold text-on-temple-gold rounded-full hover:opacity-90 transition active:scale-95"
                         >
                           Confirm Reset
                         </button>
@@ -374,7 +374,7 @@ export const SessionCompleteMandalam = memo(function SessionCompleteMandalam({
       <button
         type="button"
         onClick={onDone}
-        className="lg:hidden w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold tracking-[0.5px] transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
+        className="lg:hidden w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold tracking-[0.5px] transition duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
       >
         {completedCount === 0 && !summary ? 'Start Day 1 Practice' : 'Done'}
       </button>

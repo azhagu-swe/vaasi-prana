@@ -14,6 +14,7 @@ import {
   computeHistoryStats,
   createEmptyMandalam,
   formatDuration,
+  sanitizeHistory,
   sanitizeMandalam,
   sanitizePreferences,
 } from './storage';
@@ -230,5 +231,38 @@ test('getAssetPath prefixes root-relative paths only in production with NEXT_PUB
     mutableEnv.NODE_ENV = prevEnv;
     mutableEnv.NEXT_PUBLIC_BASE_PATH = prevBase;
   }
+});
+
+test('sanitizeHistory and appendHistoryEntry enforce 100-entry cap in single pass', () => {
+  const oversized = Array.from({ length: 120 }, (_, idx) => ({
+    id: `entry-${idx}`,
+    completedAt: '2026-12-01T00:00:00.000Z',
+    rounds: 6,
+    durationSeconds: 168,
+    ratioLabel: '4:16:8',
+    nostrilMode: 'alternate' as const,
+    comfort: 'balanced' as const,
+    dayNumber: 1,
+  }));
+  // Include an invalid entry at index 0 to ensure invalid entries are skipped before hitting cap
+  const withInvalid: unknown[] = [{ id: 123 }, ...oversized];
+  const sanitized = sanitizeHistory(withInvalid);
+  assert.equal(sanitized.length, 100);
+  assert.equal(sanitized[0].id, 'entry-0');
+  assert.equal(sanitized[99].id, 'entry-99');
+
+  const appended = appendHistoryEntry(sanitized, {
+    id: 'newest',
+    completedAt: '2026-12-02T00:00:00.000Z',
+    rounds: 6,
+    durationSeconds: 168,
+    ratioLabel: '4:16:8',
+    nostrilMode: 'alternate',
+    comfort: 'balanced',
+    dayNumber: 2,
+  });
+  assert.equal(appended.length, 100);
+  assert.equal(appended[0].id, 'newest');
+  assert.equal(appended[99].id, 'entry-98');
 });
 

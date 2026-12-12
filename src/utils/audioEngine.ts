@@ -58,23 +58,12 @@ class VaasiAudioEngine {
 
   public unlock(): void {
     this.ensureContext();
+    this.checkHasTamilVoice();
   }
 
   public suspend(): void {
     if (!this.ctx || this.ctx.state !== 'running') return;
     void this.ctx.suspend().catch(() => {});
-  }
-
-  public dispose(): void {
-    this.stopSoundscape();
-    this.cancelSpeech();
-    if (this.ctx) {
-      const currentCtx = this.ctx;
-      this.ctx = null;
-      if (currentCtx.state !== 'closed') {
-        void currentCtx.close().catch(() => {});
-      }
-    }
   }
 
   public playChime(kind: 'phase' | 'holdWarning' | 'complete'): void {
@@ -341,8 +330,12 @@ class VaasiAudioEngine {
     let b4 = 0;
     let b5 = 0;
     let b6 = 0;
+    let seed = 0x9e3779b9;
     for (let i = 0; i < bufferSize; i += 1) {
-      const white = Math.random() * 2 - 1;
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      const white = (seed >>> 0) / 2147483648 - 1;
       b0 = 0.99886 * b0 + white * 0.0555179;
       b1 = 0.99332 * b1 + white * 0.0750759;
       b2 = 0.969 * b2 + white * 0.153852;
@@ -473,7 +466,10 @@ class VaasiAudioEngine {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
     try {
-      window.speechSynthesis.cancel();
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+      }
       const meta = getPhaseMetadata(phase, nostrilMode, round);
       const utterance = new SpeechSynthesisUtterance();
       utterance.rate = 0.92;
@@ -496,7 +492,7 @@ class VaasiAudioEngine {
         }
       }
 
-      window.speechSynthesis.speak(utterance);
+      synth.speak(utterance);
     } catch {
       // Speech synthesis may be unavailable in restricted headless contexts
     }

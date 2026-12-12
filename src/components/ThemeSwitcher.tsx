@@ -53,7 +53,7 @@ export const ThemeSwitcher = memo(function ThemeSwitcher({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={`Color theme: ${activeTheme.label}. Switch between Dark, Light, Abyss, and Paper`}
-        className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center gap-1.5 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant px-2.5 sm:px-3 py-1.5 font-body text-[12px] font-semibold transition-all duration-150 hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap"
+        className="min-h-[38px] min-w-[38px] inline-flex items-center justify-center gap-1.5 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant px-2.5 sm:px-3 py-1.5 font-body text-[12px] font-semibold transition duration-150 hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold whitespace-nowrap"
       >
         {renderThemeIcon(theme)}
         <span className="hidden md:inline">{activeTheme.label}</span>

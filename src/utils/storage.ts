@@ -229,26 +229,32 @@ export function sanitizeMandalam(raw: unknown): MandalamDayRecord[] {
 
 export function sanitizeHistory(raw: unknown): PracticeHistoryEntry[] {
   if (!Array.isArray(raw)) return createInitialHistory();
-  return raw
-    .filter((item): item is PracticeHistoryEntry => {
-      if (!item || typeof item !== 'object') return false;
-      const entry = item as Partial<PracticeHistoryEntry>;
-      return (
-        typeof entry.id === 'string' &&
-        typeof entry.completedAt === 'string' &&
-        typeof entry.rounds === 'number' &&
-        typeof entry.durationSeconds === 'number' &&
-        typeof entry.ratioLabel === 'string'
-      );
-    })
-    .slice(0, MAX_HISTORY_ENTRIES);
+  const result: PracticeHistoryEntry[] = [];
+  for (let i = 0; i < raw.length && result.length < MAX_HISTORY_ENTRIES; i += 1) {
+    const item = raw[i];
+    if (!item || typeof item !== 'object') continue;
+    const entry = item as Partial<PracticeHistoryEntry>;
+    if (
+      typeof entry.id === 'string' &&
+      typeof entry.completedAt === 'string' &&
+      typeof entry.rounds === 'number' &&
+      typeof entry.durationSeconds === 'number' &&
+      typeof entry.ratioLabel === 'string'
+    ) {
+      result.push(entry as PracticeHistoryEntry);
+    }
+  }
+  return result;
 }
 
 export function appendHistoryEntry(
   history: PracticeHistoryEntry[],
   entry: PracticeHistoryEntry,
 ): PracticeHistoryEntry[] {
-  return [entry, ...history].slice(0, MAX_HISTORY_ENTRIES);
+  if (history.length < MAX_HISTORY_ENTRIES) {
+    return [entry, ...history];
+  }
+  return [entry, ...history.slice(0, MAX_HISTORY_ENTRIES - 1)];
 }
 
 export function computeHistoryStats(

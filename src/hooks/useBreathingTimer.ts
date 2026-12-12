@@ -18,6 +18,7 @@ interface WakeLockSentinelLike {
 }
 
 export type ProgressListener = (progress: number, phase: ActivePhase) => void;
+export type SecondsListener = (secondsLeft: number) => void;
 
 const PREP_COUNTS = 3;
 
@@ -43,11 +44,18 @@ export function useBreathingTimer({
   const [hasStarted, setHasStarted] = useState(false);
   const [phase, setPhase] = useState<ActivePhase>('inhale');
   const [round, setRound] = useState(1);
-  const [secondsLeft, setSecondsLeft] = useState<number>(initialFirstCount);
 
-  // High-frequency animation progress kept outside React state to avoid 12.5Hz full-tree re-renders
+  const isRunningRef = useRef(isRunning);
+  isRunningRef.current = isRunning;
+  const hasStartedRef = useRef(hasStarted);
+  hasStartedRef.current = hasStarted;
+
+  // High-frequency animation progress & per-second countdown kept outside React state
+  // so active breathing incurs zero per-second App tree re-renders.
   const progressRef = useRef(0);
   const progressListenersRef = useRef(new Set<ProgressListener>());
+  const secondsLeftRef = useRef(initialFirstCount);
+  const secondsListenersRef = useRef(new Set<SecondsListener>());
 
   const notifyProgress = useCallback((progress: number, currentPhase: ActivePhase) => {
     progressRef.current = progress;
@@ -60,6 +68,24 @@ export function useBreathingTimer({
 
   const subscribeProgress = useCallback((listener: ProgressListener) => {
     const listeners = progressListenersRef.current;
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  }, []);
+
+  const notifySecondsLeft = useCallback((value: number) => {
+    if (secondsLeftRef.current === value) return;
+    secondsLeftRef.current = value;
+    const listeners = secondsListenersRef.current;
+    if (listeners.size === 0) return;
+    listeners.forEach((listener) => listener(value));
+  }, []);
+
+  const getSecondsLeft = useCallback(() => secondsLeftRef.current, []);
+
+  const subscribeSeconds = useCallback((listener: SecondsListener) => {
+    const listeners = secondsListenersRef.current;
     listeners.add(listener);
     return () => {
       listeners.delete(listener);
@@ -174,7 +200,7 @@ export function useBreathingTimer({
       setHasStarted(false);
       setPhase('inhale');
       setRound(1);
-      setSecondsLeft(firstRatio.inhale);
+      notifySecondsLeft(firstRatio.inhale);
       notifyProgress(0, 'inhale');
 
       timerStateRef.current = {
@@ -191,18 +217,18 @@ export function useBreathingTimer({
       audioEngine.cancelSpeech();
       releaseWakeLock();
     },
-    [notifyProgress, releaseWakeLock],
+    [notifyProgress, notifySecondsLeft, releaseWakeLock],
   );
 
   const startOrToggle = useCallback(() => {
     audioEngine.unlock();
 
-    if (isRunning) {
+    if (isRunningRef.current) {
       pause();
       return;
     }
 
-    if (!hasStarted) {
+    if (!hasStartedRef.current) {
       const prefs = prefsRef.current;
       const firstRatio = getEffectiveRoundRatio(
         prefs.ratio,
@@ -227,7 +253,7 @@ export function useBreathingTimer({
 
       setPhase(startPhase);
       setRound(1);
-      setSecondsLeft(startCounts);
+      notifySecondsLeft(startCounts);
       notifyProgress(0, startPhase);
       setHasStarted(true);
       triggerPhaseSensory(startPhase, 1);
@@ -235,7 +261,7 @@ export function useBreathingTimer({
 
     requestWakeLock();
     setIsRunning(true);
-  }, [hasStarted, isRunning, notifyProgress, pause, requestWakeLock, triggerPhaseSensory]);
+  }, [notifyProgress, notifySecondsLeft, pause, requestWakeLock, triggerPhaseSensory]);
 
   // Keep idle countdown aligned when preferences hydrate from localStorage or change while idle
   useEffect(() => {
@@ -246,10 +272,10 @@ export function useBreathingTimer({
       preferences.rounds,
       preferences.warmUpLadder,
     ).ratio;
-    setSecondsLeft(firstRatio.inhale);
+    notifySecondsLeft(firstRatio.inhale);
     timerStateRef.current.countsLeft = firstRatio.inhale;
     timerStateRef.current.phaseTotalCounts = firstRatio.inhale;
-  }, [preferences.ratio, preferences.rounds, preferences.warmUpLadder, hasStarted, isRunning]);
+  }, [preferences.ratio, preferences.rounds, preferences.warmUpLadder, hasStarted, isRunning, notifySecondsLeft]);
 
   // Manage ambient soundscape lifecycle during active practice
   useEffect(() => {
@@ -293,7 +319,7 @@ export function useBreathingTimer({
         if (tag === 'button') return;
         e.preventDefault();
         startOrToggle();
-      } else if (e.key.toLowerCase() === 'r' && hasStarted) {
+      } else if (e.key.toLowerCase() === 'r' && hasStartedRef.current) {
         if (tag === 'button') return;
         e.preventDefault();
         reset();
@@ -303,9 +329,9 @@ export function useBreathingTimer({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [enabled, hasStarted, reset, startOrToggle]);
+  }, [enabled, reset, startOrToggle]);
 
-  // High-precision drift-compensated beat loop + decoupled 60fps progress animation
+  // High-precision drift-compensated beat loop (rAF beat check + precision one-shot timeout, no 12.5Hz polling)
   useEffect(() => {
     if (!isRunning) return;
 
@@ -314,6 +340,7 @@ export function useBreathingTimer({
     timerStateRef.current.lastTickNow = now;
 
     let rafId = 0;
+    let beatTimeoutId: number | null = null;
     let active = true;
 
     const emitProgress = (currentNow: number) => {
@@ -330,16 +357,7 @@ export function useBreathingTimer({
       notifyProgress(progress, state.phase);
     };
 
-    const tickAnimation = (frameNow: number) => {
-      if (!active) return;
-      emitProgress(frameNow);
-      rafId = window.requestAnimationFrame(tickAnimation);
-    };
-
-    rafId = window.requestAnimationFrame(tickAnimation);
-
-    const intervalId = window.setInterval(() => {
-      const currentNow = performance.now();
+    const processBeats = (currentNow: number): boolean => {
       const state = timerStateRef.current;
       const prefs = prefsRef.current;
       // 3-2-1 prep always ticks cleanly at 1.0s; active breathing follows Matra pace
@@ -399,6 +417,10 @@ export function useBreathingTimer({
             if (state.round >= prefs.rounds) {
               active = false;
               window.cancelAnimationFrame(rafId);
+              if (beatTimeoutId !== null) {
+                window.clearTimeout(beatTimeoutId);
+                beatTimeoutId = null;
+              }
               setIsRunning(false);
               setHasStarted(false);
               notifyProgress(0, 'inhale');
@@ -412,7 +434,7 @@ export function useBreathingTimer({
                 audioEngine.triggerHaptic([45, 90, 65]);
               }
               onCompleteRef.current(state.accumulatedActiveMs);
-              return;
+              return false;
             }
             nextPhase = 'inhale';
             nextRound = state.round + 1;
@@ -438,17 +460,56 @@ export function useBreathingTimer({
       }
 
       if (beatChanged) {
-        setSecondsLeft(state.countsLeft);
-        emitProgress(currentNow);
+        notifySecondsLeft(state.countsLeft);
       }
-    }, 80);
+      return true;
+    };
+
+    const scheduleNextBeat = () => {
+      if (!active) return;
+      if (beatTimeoutId !== null) {
+        window.clearTimeout(beatTimeoutId);
+      }
+      const state = timerStateRef.current;
+      const prefs = prefsRef.current;
+      const beatMs =
+        state.phase === 'prep' ? 1000 : Math.max(200, prefs.matraPace * 1000);
+      const remaining = beatMs - (performance.now() - state.lastBeatAt);
+      beatTimeoutId = window.setTimeout(() => {
+        if (!active) return;
+        const tickNow = performance.now();
+        if (processBeats(tickNow)) {
+          emitProgress(tickNow);
+          scheduleNextBeat();
+        }
+      }, Math.max(4, remaining));
+    };
+
+    const tickAnimation = (frameNow: number) => {
+      if (!active) return;
+      const state = timerStateRef.current;
+      const prefs = prefsRef.current;
+      const beatMs =
+        state.phase === 'prep' ? 1000 : Math.max(200, prefs.matraPace * 1000);
+      if (frameNow - state.lastBeatAt >= beatMs) {
+        if (!processBeats(frameNow)) return;
+        scheduleNextBeat();
+      }
+      emitProgress(frameNow);
+      rafId = window.requestAnimationFrame(tickAnimation);
+    };
+
+    scheduleNextBeat();
+    rafId = window.requestAnimationFrame(tickAnimation);
 
     return () => {
       active = false;
       window.cancelAnimationFrame(rafId);
-      window.clearInterval(intervalId);
+      if (beatTimeoutId !== null) {
+        window.clearTimeout(beatTimeoutId);
+      }
     };
-  }, [isRunning, notifyProgress, releaseWakeLock, triggerPhaseSensory]);
+  }, [isRunning, notifyProgress, notifySecondsLeft, releaseWakeLock, triggerPhaseSensory]);
 
   useEffect(() => {
     return () => {
@@ -470,17 +531,34 @@ export function useBreathingTimer({
     [preferences.ratio, round, preferences.rounds, preferences.warmUpLadder],
   );
 
-  return {
-    isRunning,
-    hasStarted,
-    phase,
-    round,
-    secondsLeft,
-    effectiveRoundInfo,
-    getProgress,
-    subscribeProgress,
-    startOrToggle,
-    pause,
-    reset,
-  };
+  return useMemo(
+    () => ({
+      isRunning,
+      hasStarted,
+      phase,
+      round,
+      effectiveRoundInfo,
+      getProgress,
+      subscribeProgress,
+      getSecondsLeft,
+      subscribeSeconds,
+      startOrToggle,
+      pause,
+      reset,
+    }),
+    [
+      isRunning,
+      hasStarted,
+      phase,
+      round,
+      effectiveRoundInfo,
+      getProgress,
+      subscribeProgress,
+      getSecondsLeft,
+      subscribeSeconds,
+      startOrToggle,
+      pause,
+      reset,
+    ],
+  );
 }

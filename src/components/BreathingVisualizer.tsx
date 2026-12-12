@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUp, Circle } from 'lucide-react';
-import type { ProgressListener } from '@/src/hooks/useBreathingTimer';
+import type { ProgressListener, SecondsListener } from '@/src/hooks/useBreathingTimer';
 import type {
   ActivePhase,
   BreathRatio,
@@ -17,7 +17,8 @@ import {
 
 interface BreathingVisualizerProps {
   phase: ActivePhase;
-  secondsLeft: number;
+  getSecondsLeft: () => number;
+  subscribeSeconds: (listener: SecondsListener) => () => void;
   getProgress: () => number;
   subscribeProgress: (listener: ProgressListener) => () => void;
   isRunning: boolean;
@@ -97,7 +98,7 @@ const ChannelBadge = memo(function ChannelBadge({
   const isActive = flow !== 'idle';
   return (
     <div
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-display font-semibold transition-all duration-300 ${CHANNEL_TONE[flow]} ${
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-display font-semibold transition duration-300 ${CHANNEL_TONE[flow]} ${
         isActive ? 'scale-105 shadow-sm' : 'opacity-60'
       }`}
     >
@@ -138,9 +139,15 @@ function computeRingScales(
   };
 }
 
+function formatCountdown(seconds: number): string {
+  const clamped = seconds > 0 ? seconds : 0;
+  return clamped < 10 ? `0${clamped}` : String(clamped);
+}
+
 export const BreathingVisualizer = memo(function BreathingVisualizer({
   phase,
-  secondsLeft,
+  getSecondsLeft,
+  subscribeSeconds,
   getProgress,
   subscribeProgress,
   isRunning,
@@ -154,12 +161,25 @@ export const BreathingVisualizer = memo(function BreathingVisualizer({
   const middleRingRef = useRef<HTMLDivElement | null>(null);
   const coreRingRef = useRef<HTMLDivElement | null>(null);
   const progressCircleRef = useRef<SVGCircleElement | null>(null);
-  const lastScaleKeyRef = useRef('');
+  const countdownRef = useRef<HTMLSpanElement | null>(null);
+  const lastDashIntRef = useRef(-1);
+  const lastScaleModeRef = useRef<'idle' | 'prep' | 'hold' | 'dyn'>('idle');
+  const lastDynamicIntRef = useRef(-1);
 
   const meta = getPhaseMetadata(phase, nostrilMode, round);
   const flow = getNostrilFlowState(phase, nostrilMode, round);
   const visuals = PHASE_VISUALS[phase];
-  const paddedCountdown = String(Math.max(0, secondsLeft)).padStart(2, '0');
+
+  // Direct DOM text mutation for per-second countdown (0 React re-renders per beat)
+  useEffect(() => {
+    const updateCountdown = (seconds: number) => {
+      const el = countdownRef.current;
+      if (!el) return;
+      el.textContent = formatCountdown(seconds);
+    };
+    updateCountdown(getSecondsLeft());
+    return subscribeSeconds(updateCountdown);
+  }, [getSecondsLeft, subscribeSeconds]);
 
   // Apply continuous 60fps ring scaling + SVG arc offset directly to DOM nodes (0 React re-renders/frame)
   useEffect(() => {
@@ -169,7 +189,11 @@ export const BreathingVisualizer = memo(function BreathingVisualizer({
       const circleEl = progressCircleRef.current;
       if (circleEl) {
         const dashOffset = hasStarted ? CIRCUMFERENCE * (1 - clamped) : CIRCUMFERENCE;
-        circleEl.style.strokeDashoffset = dashOffset.toFixed(2);
+        const dashInt = Math.round(dashOffset * 100);
+        if (dashInt !== lastDashIntRef.current) {
+          lastDashIntRef.current = dashInt;
+          circleEl.style.strokeDashoffset = (dashInt / 100).toFixed(2);
+        }
       }
 
       const outerEl = outerRingRef.current;
@@ -177,8 +201,9 @@ export const BreathingVisualizer = memo(function BreathingVisualizer({
       const coreEl = coreRingRef.current;
 
       if (!hasStarted) {
-        if (lastScaleKeyRef.current !== 'idle') {
-          lastScaleKeyRef.current = 'idle';
+        if (lastScaleModeRef.current !== 'idle') {
+          lastScaleModeRef.current = 'idle';
+          lastDynamicIntRef.current = -1;
           if (outerEl) outerEl.style.transform = '';
           if (middleEl) middleEl.style.transform = '';
           if (coreEl) coreEl.style.transform = 'scale(1)';
@@ -186,19 +211,45 @@ export const BreathingVisualizer = memo(function BreathingVisualizer({
         return;
       }
 
-      const scales = computeRingScales(true, currentPhase, clamped);
-      const coreStr = scales.core.toFixed(4);
-      const middleStr = scales.middle.toFixed(4);
-      const outerStr = scales.outer.toFixed(4);
-      const scaleKey = `${coreStr}|${middleStr}|${outerStr}`;
-
-      // Skip redundant style.transform mutations during constant-scale phases (hold / prep)
-      if (scaleKey !== lastScaleKeyRef.current) {
-        lastScaleKeyRef.current = scaleKey;
-        if (outerEl) outerEl.style.transform = `scale(${outerStr})`;
-        if (middleEl) middleEl.style.transform = `scale(${middleStr})`;
-        if (coreEl) coreEl.style.transform = `scale(${coreStr})`;
+      if (currentPhase === 'prep') {
+        if (lastScaleModeRef.current !== 'prep') {
+          lastScaleModeRef.current = 'prep';
+          lastDynamicIntRef.current = -1;
+          if (outerEl) outerEl.style.transform = 'scale(0.9600)';
+          if (middleEl) middleEl.style.transform = 'scale(0.9600)';
+          if (coreEl) coreEl.style.transform = 'scale(0.9600)';
+        }
+        return;
       }
+
+      if (currentPhase === 'hold') {
+        if (lastScaleModeRef.current !== 'hold') {
+          lastScaleModeRef.current = 'hold';
+          lastDynamicIntRef.current = -1;
+          if (outerEl) outerEl.style.transform = 'scale(1.0400)';
+          if (middleEl) middleEl.style.transform = 'scale(1.0400)';
+          if (coreEl) coreEl.style.transform = 'scale(1.0400)';
+        }
+        return;
+      }
+
+      // Dynamic inhale / exhale scaling: quantize once to eliminate per-frame object + multi-string allocations
+      const progressInt = Math.round(clamped * 10000);
+      const combinedKey = (currentPhase === 'inhale' ? 100000 : 200000) + progressInt;
+      if (lastScaleModeRef.current === 'dyn' && combinedKey === lastDynamicIntRef.current) {
+        return;
+      }
+      lastScaleModeRef.current = 'dyn';
+      lastDynamicIntRef.current = combinedKey;
+
+      const q = progressInt / 10000;
+      const core = currentPhase === 'inhale' ? 0.93 + q * 0.11 : 1.04 - q * 0.11;
+      const middle = currentPhase === 'inhale' ? 0.95 + q * 0.09 : 1.04 - q * 0.09;
+      const outer = currentPhase === 'inhale' ? 0.94 + q * 0.1 : 1.04 - q * 0.1;
+
+      if (outerEl) outerEl.style.transform = `scale(${outer.toFixed(4)})`;
+      if (middleEl) middleEl.style.transform = `scale(${middle.toFixed(4)})`;
+      if (coreEl) coreEl.style.transform = `scale(${core.toFixed(4)})`;
     };
 
     applyVisualProgress(getProgress(), phase);
@@ -210,6 +261,7 @@ export const BreathingVisualizer = memo(function BreathingVisualizer({
   const initialDashOffset = hasStarted
     ? CIRCUMFERENCE * (1 - Math.min(1, Math.max(0, initialProgress)))
     : CIRCUMFERENCE;
+  const initialCountdown = formatCountdown(getSecondsLeft());
 
   return (
     <div className="breathing-stage relative flex flex-col items-center justify-center gap-3">
@@ -287,10 +339,11 @@ export const BreathingVisualizer = memo(function BreathingVisualizer({
           </span>
 
           <span
+            ref={countdownRef}
             aria-live="off"
             className="font-display text-[56px] lg:text-[64px] leading-[60px] lg:leading-[68px] tracking-[-1.5px] font-bold text-on-surface tabular-nums mt-1"
           >
-            {paddedCountdown}
+            {initialCountdown}
           </span>
 
           {hasStarted && !isRunning ? (

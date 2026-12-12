@@ -22,7 +22,6 @@ export interface NostrilFlowState {
 }
 
 export interface PhaseMetadata {
-  readonly label: string;
   readonly labelTamil: string;
   readonly labelEnglish: string;
   readonly nostril: string;
@@ -345,7 +344,6 @@ export function getNostrilFlowState(
 
 // Frozen zero-allocation singletons for all 11 immutable phase metadata states
 const META_PREP: PhaseMetadata = Object.freeze({
-  label: 'தயாராகவும் • GET READY',
   labelTamil: 'தயாராகவும்',
   labelEnglish: 'GET READY',
   nostril: 'Settle posture & mudra',
@@ -354,7 +352,6 @@ const META_PREP: PhaseMetadata = Object.freeze({
 });
 
 const META_INHALE_ALT_RIGHT: PhaseMetadata = Object.freeze({
-  label: 'உள்ளிழுக்கவும் • INHALE',
   labelTamil: 'உள்ளிழுக்கவும்',
   labelEnglish: 'INHALE',
   nostril: 'வலது நாசி (Right Nostril)',
@@ -363,7 +360,6 @@ const META_INHALE_ALT_RIGHT: PhaseMetadata = Object.freeze({
 });
 
 const META_INHALE_ALT_LEFT: PhaseMetadata = Object.freeze({
-  label: 'உள்ளிழுக்கவும் • INHALE',
   labelTamil: 'உள்ளிழுக்கவும்',
   labelEnglish: 'INHALE',
   nostril: 'இடது நாசி (Left Nostril)',
@@ -372,7 +368,6 @@ const META_INHALE_ALT_LEFT: PhaseMetadata = Object.freeze({
 });
 
 const META_INHALE_THIRU: PhaseMetadata = Object.freeze({
-  label: 'உள்ளிழுக்கவும் • INHALE',
   labelTamil: 'உள்ளிழுக்கவும்',
   labelEnglish: 'INHALE',
   nostril: 'வாமம் • Left Nostril',
@@ -381,7 +376,6 @@ const META_INHALE_THIRU: PhaseMetadata = Object.freeze({
 });
 
 const META_INHALE_BOTH: PhaseMetadata = Object.freeze({
-  label: 'உள்ளிழுக்கவும் • INHALE',
   labelTamil: 'உள்ளிழுக்கவும்',
   labelEnglish: 'INHALE',
   nostril: 'இரு நாசி (Both Nostrils)',
@@ -390,7 +384,6 @@ const META_INHALE_BOTH: PhaseMetadata = Object.freeze({
 });
 
 const META_HOLD_THIRU: PhaseMetadata = Object.freeze({
-  label: 'நிறுத்தவும் • HOLD',
   labelTamil: 'நிறுத்தவும்',
   labelEnglish: 'HOLD',
   nostril: 'கும்பகம் • Retention',
@@ -399,7 +392,6 @@ const META_HOLD_THIRU: PhaseMetadata = Object.freeze({
 });
 
 const META_HOLD_STD: PhaseMetadata = Object.freeze({
-  label: 'நிறுத்தவும் • HOLD',
   labelTamil: 'நிறுத்தவும்',
   labelEnglish: 'HOLD',
   nostril: 'உள் கும்பகம் (Retention)',
@@ -408,7 +400,6 @@ const META_HOLD_STD: PhaseMetadata = Object.freeze({
 });
 
 const META_EXHALE_ALT_LEFT: PhaseMetadata = Object.freeze({
-  label: 'வெளிவிடவும் • EXHALE',
   labelTamil: 'வெளிவிடவும்',
   labelEnglish: 'EXHALE',
   nostril: 'இடது நாசி (Left Nostril)',
@@ -417,7 +408,6 @@ const META_EXHALE_ALT_LEFT: PhaseMetadata = Object.freeze({
 });
 
 const META_EXHALE_ALT_RIGHT: PhaseMetadata = Object.freeze({
-  label: 'வெளிவிடவும் • EXHALE',
   labelTamil: 'வெளிவிடவும்',
   labelEnglish: 'EXHALE',
   nostril: 'வலது நாசி (Right Nostril)',
@@ -426,7 +416,6 @@ const META_EXHALE_ALT_RIGHT: PhaseMetadata = Object.freeze({
 });
 
 const META_EXHALE_THIRU: PhaseMetadata = Object.freeze({
-  label: 'வெளிவிடவும் • EXHALE',
   labelTamil: 'வெளிவிடவும்',
   labelEnglish: 'EXHALE',
   nostril: 'பிங்கலை • Right Nostril',
@@ -435,7 +424,6 @@ const META_EXHALE_THIRU: PhaseMetadata = Object.freeze({
 });
 
 const META_EXHALE_BOTH: PhaseMetadata = Object.freeze({
-  label: 'வெளிவிடவும் • EXHALE',
   labelTamil: 'வெளிவிடவும்',
   labelEnglish: 'EXHALE',
   nostril: 'இரு நாசி (Both Nostrils)',

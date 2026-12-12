@@ -272,7 +272,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                 onClose();
               }}
               aria-label="Close settings"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant transition-all duration-150 hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-slate text-on-surface-variant border border-outline-variant transition duration-150 hover:text-on-surface hover:bg-surface-container-high active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
             >
               <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
@@ -288,7 +288,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                 type="button"
                 aria-pressed={lockRatio}
                 onClick={toggleRatioLock}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-body text-[12px] font-semibold border transition-all duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-body text-[12px] font-semibold border transition duration-150 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
                   lockRatio
                     ? 'bg-temple-gold-container text-on-temple-gold-container border-temple-gold/45'
                     : 'bg-dark-slate text-on-surface-variant border-outline-variant hover:text-on-surface'
@@ -319,7 +319,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustInhale(-1)}
                     aria-label="Decrease inhale"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Minus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -327,7 +327,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustInhale(1)}
                     aria-label="Increase inhale"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -349,7 +349,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustManualPhase('hold', -4)}
                     aria-label="Decrease hold"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Minus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -357,7 +357,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustManualPhase('hold', 4)}
                     aria-label="Increase hold"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -379,7 +379,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustManualPhase('exhale', -2)}
                     aria-label="Decrease exhale"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Minus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -387,7 +387,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustManualPhase('exhale', 2)}
                     aria-label="Increase exhale"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -409,7 +409,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustRounds(-1)}
                     aria-label="Decrease rounds"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Minus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -417,7 +417,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     type="button"
                     onClick={() => adjustRounds(1)}
                     aria-label="Increase rounds"
-                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
+                    className="h-11 inline-flex items-center justify-center rounded-[12px] bg-surface-container-high border border-outline-variant text-on-surface hover:border-temple-gold active:scale-95 transition duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold"
                   >
                     <Plus className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -441,7 +441,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setNostrilMode(option.id)}
-                    className={`w-full min-h-[54px] flex items-center justify-between gap-3 rounded-[16px] bg-dark-slate border px-4 py-2.5 text-left transition-all duration-150 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
+                    className={`w-full min-h-[54px] flex items-center justify-between gap-3 rounded-[16px] bg-dark-slate border px-4 py-2.5 text-left transition duration-150 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
                       selected
                         ? 'border-temple-gold bg-surface-container-high/80'
                         : 'border-outline-variant hover:border-outline'
@@ -484,7 +484,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                 <button
                   type="button"
                   onClick={handleTogglePreview}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-dark-slate border border-outline-variant px-3 py-1 text-[12px] font-body font-semibold text-temple-gold hover:border-temple-gold active:scale-95 transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-dark-slate border border-outline-variant px-3 py-1 text-[12px] font-body font-semibold text-temple-gold hover:border-temple-gold active:scale-95 transition"
                 >
                   {isPreviewing ? (
                     <>
@@ -515,7 +515,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                     role="radio"
                     aria-checked={active}
                     onClick={() => handleSelectSoundscape(opt.id)}
-                    className={`min-h-[54px] flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5 text-left transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
+                    className={`min-h-[54px] flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5 text-left transition duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
                       active
                         ? 'bg-temple-gold text-on-temple-gold border-temple-gold'
                         : 'bg-dark-slate text-on-surface border-outline-variant hover:border-outline'
@@ -565,7 +565,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
                       type="button"
                       aria-pressed={active}
                       onClick={() => setMatraPace(pace)}
-                      className={`min-h-[34px] rounded-full px-3 py-1 font-display text-[12px] leading-[16px] font-semibold tabular-nums transition-all duration-150 active:scale-95 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
+                      className={`min-h-[34px] rounded-full px-3 py-1 font-display text-[12px] leading-[16px] font-semibold tabular-nums transition duration-150 active:scale-95 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold ${
                         active
                           ? 'bg-temple-gold text-on-temple-gold'
                           : 'text-on-surface-variant hover:text-on-surface'
@@ -702,7 +702,7 @@ export const CustomizeMatraModal = memo(function CustomizeMatraModal({
             onSave(draft);
             onClose();
           }}
-          className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold tracking-[0.5px] transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
+          className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-temple-gold text-on-temple-gold px-6 py-3.5 font-body text-[14px] leading-[18px] font-bold tracking-[0.5px] transition duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-temple-gold focus-visible:outline-offset-2"
         >
           Save Settings
         </button>
